@@ -1,0 +1,17 @@
+WeCom Agent Bridge (企微助手桥), maintained by cyrin.zhou.
+
+This project is derived from Orca WeCom Bot by congqiu:
+https://github.com/congqiu/orca-wecom-bot
+The upstream Apache License 2.0 is retained verbatim in LICENSE.
+Existing upstream authorship and third-party rights remain with their owners.
+The new branding does not claim authorship of the original implementation.
+
+Modifications maintained by cyrin.zhou (2026): explicit default-deny attachment
+folder policy and tests; result/progress delivery modes and tests; local source
+packaging; isolated project identity, runtime namespace and migration guidance;
+Chinese responsive settings UI, draft/save/error feedback and interaction guards.
+
+Upstream acknowledgements retained:
+https://github.com/FantDing/WeBot
+https://github.com/WeComTeam/wecom-cli
+No third-party npm runtime dependencies are bundled.

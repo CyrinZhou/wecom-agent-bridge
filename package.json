@@ -1,0 +1,29 @@
+{
+  "name": "wecom-agent-bridge",
+  "version": "0.2.0",
+  "private": true,
+  "description": "企微助手桥（WeCom Agent Bridge）：连接 Orca 智能体与企业微信，支持独立会话、实时结果、受控文件交付和主动通知。",
+  "author": "cyrin.zhou",
+  "license": "Apache-2.0",
+  "keywords": [
+    "orca",
+    "orca-plugin",
+    "wecom",
+    "enterprise-wechat"
+  ],
+  "type": "module",
+  "main": "src/worker.mjs",
+  "engines": {
+    "node": ">=22.0.0",
+    "orca": ">=1.4.248"
+  },
+  "scripts": {
+    "check": "node test/check-syntax.mjs",
+    "test": "node test/run.mjs"
+  },
+  "dependencies": {},
+  "contributors": [
+    "congqiu (upstream project)",
+    "cyrin.zhou (current maintainer)"
+  ]
+}

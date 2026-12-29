@@ -1,0 +1,114 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "wecom-agent-bridge",
+  "publisher": "local",
+  "name": "企微助手桥",
+  "version": "0.2.0",
+  "description": "连接 Orca 智能体与企业微信：独立会话、流式进度与最终结果覆盖、受控文件交付、成员授权、扫码连接和可选主动通知。由 cyrin.zhou 维护，基于开源 WeCom Bot 项目演进。",
+  "license": "Apache-2.0",
+  "execution": "trusted-worker",
+  "main": "src/worker.mjs",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "contributes": {
+    "panels": [
+      {
+        "id": "main",
+        "title": "企微助手桥",
+        "icon": "bot",
+        "entry": "ui/panel.html"
+      }
+    ],
+    "commands": [
+      {
+        "id": "wecom-agent-bridge.openPanel",
+        "title": "企微助手桥: 打开配置面板"
+      },
+      {
+        "id": "wecom-agent-bridge.verifyCli",
+        "title": "企微助手桥: 检测本机 CLI"
+      },
+      {
+        "id": "wecom-agent-bridge.reconnect",
+        "title": "企微助手桥: 重连所有机器人"
+      },
+      {
+        "id": "wecom-agent-bridge.disconnect",
+        "title": "企微助手桥: 断开所有机器人"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "wecom-agent-bridge-status",
+        "text": "WeCom",
+        "icon": "bot",
+        "tone": "neutral",
+        "tooltip": "企微助手桥：点击打开右侧配置面板",
+        "command": "wecom-agent-bridge.openPanel"
+      }
+    ],
+    "settings": [
+      {
+        "key": "gatewayUrl",
+        "title": "企业微信长连接网关",
+        "description": "私有化部署企业的长连接网关地址（须以 ws:// 或 wss:// 开头；注意非加密 ws:// 会明文传输 Secret，仅限受信任私有内网使用）；留空使用官方默认 wss://openws.work.weixin.qq.com。",
+        "type": "string",
+        "default": "",
+        "placeholder": "wss://openws.work.weixin.qq.com"
+      },
+      {
+        "key": "requestTimeoutSec",
+        "title": "单轮执行超时（秒）",
+        "description": "本机 Orca Bot 单轮响应的最大等待时间（默认 900 秒，生成中会持续续期心跳）。",
+        "type": "integer",
+        "default": 900,
+        "minimum": 60,
+        "maximum": 14400
+      },
+      {
+        "key": "concurrency",
+        "title": "单机器人最大并行数",
+        "description": "单个企业微信机器人同时可并行派发的会话数（同一单聊或群聊内部恒串行防串台）。",
+        "type": "integer",
+        "default": 1,
+        "minimum": 1,
+        "maximum": 5
+      },
+      {
+        "key": "notifyPort",
+        "title": "本地主动通知端口",
+        "description": "供可选主动推送工具 wecom_notify 使用的 127.0.0.1 回环端口，0 表示系统自动分配。",
+        "type": "integer",
+        "default": 0,
+        "minimum": 0,
+        "maximum": 65535
+      },
+      {
+        "key": "showStatusBar",
+        "title": "显示底部状态栏入口",
+        "description": "在窗口底部状态栏显示 WeCom 在线状态与面板快捷入口（关闭后将在桌面端隐藏该状态栏项，后台企微长连接仍正常保持）。",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "secrets:own"
+    },
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "notifications:show"
+    }
+  ]
+}
