@@ -49,7 +49,7 @@ export function verifyLoopbackEndpoint(rawUrl) {
   return `http://127.0.0.1:${port}`;
 }
 
-export async function saveRuntimeDescriptor({ endpoint, token, version = '0.2.0' }, env = process.env) {
+export async function saveRuntimeDescriptor({ endpoint, token, version = '0.2.1' }, env = process.env) {
   const safeEndpoint = verifyLoopbackEndpoint(endpoint);
   if (!safeEndpoint) {
     throw new Error(`拒绝写入非 127.0.0.1 回环通知地址：${endpoint}`);

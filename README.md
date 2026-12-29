@@ -1,8 +1,10 @@
 # 企微助手桥 · WeCom Agent Bridge
 
-将 Orca 智能体接入企业微信智能机器人，在单聊和群聊中完成问答、任务协作与受控文件交付。当前版本 **0.2.0**，项目标识 `wecom-agent-bridge`，由 **cyrin.zhou** 维护。
+将 Orca 智能体接入企业微信智能机器人，在单聊和群聊中完成问答、任务协作与受控文件交付。当前版本 **0.2.1**，项目标识 `wecom-agent-bridge`，由 **cyrin.zhou** 维护。
 
-本项目基于 [congqiu/orca-wecom-bot](https://github.com/congqiu/orca-wecom-bot) 演进，保留 Apache-2.0 许可证及上游归属，详见 [NOTICE](NOTICE) 和 [LICENSE](LICENSE)。当前只有本地仓库和本地导入包，尚未发布远端或插件市场版本。
+![企微助手桥：连接企业微信与 AI 助手，支持三种消息模式与安全文件交付；面板均为演示数据](assets/cover.png)
+
+本项目基于 [congqiu/orca-wecom-bot](https://github.com/congqiu/orca-wecom-bot) 演进，保留 Apache-2.0 许可证及上游归属，详见 [NOTICE](NOTICE) 和 [LICENSE](LICENSE)。本次交付为本地提交和本地导入包，不包含远端推送或插件市场发布。
 
 ## 功能
 
@@ -12,6 +14,16 @@
 - 接收图片、文件、语音及引用追问；通过显式授权目录交付本机文件。未配置目录时全部禁止，包括 owner。
 - 可选 `wecom_notify` MCP 主动通知与异步任务回报。正常企微对话无需挂载 MCP。
 - 中文响应式配置面板，展示通道状态，提供目录编辑、保存/错误反馈、未保存修改提醒与危险操作确认。
+
+## 面板预览
+
+以下图片取自当前面板真实渲染的**离线预览**，全部身份、连接状态及目录输入均为演示数据，不表示已连接真实企业微信。目录示例尚未授权，正常通道仍须由主人明确保存。
+
+![配置总览：演示通道、成员权限、三种消息模式，附件默认禁止](assets/panel-overview.png)
+
+![交付设置：实时进度完成后保留结果、授权目录输入与保存状态](assets/panel-delivery.png)
+
+插件 manifest 使用官方 `icon`、`cover`、`screenshots`、`description`、`author.name` 字段；没有自定义长描述字段。图片规格、归属、生成步骤及本地展示限制见 [预览资源说明](docs/PREVIEW-ASSETS.md)。
 
 ## 本地安装
 

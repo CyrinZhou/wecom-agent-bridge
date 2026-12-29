@@ -1,8 +1,8 @@
 {
   "name": "wecom-agent-bridge",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
-  "description": "企微助手桥（WeCom Agent Bridge）：连接 Orca 智能体与企业微信，支持独立会话、实时结果、受控文件交付和主动通知。",
+  "description": "连接企业微信与 Orca AI 助手，支持独立会话、三种消息交付模式，以及显式授权目录内的安全文件交付。默认只发送最终结果，未配置目录时禁止全部本机附件。",
   "author": "cyrin.zhou",
   "license": "Apache-2.0",
   "keywords": [

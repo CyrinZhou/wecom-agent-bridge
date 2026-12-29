@@ -4,8 +4,8 @@
   "id": "wecom-agent-bridge",
   "publisher": "local",
   "name": "企微助手桥",
-  "version": "0.2.0",
-  "description": "连接 Orca 智能体与企业微信：独立会话、流式进度与最终结果覆盖、受控文件交付、成员授权、扫码连接和可选主动通知。由 cyrin.zhou 维护，基于开源 WeCom Bot 项目演进。",
+  "version": "0.2.1",
+  "description": "连接企业微信与 Orca AI 助手，支持独立会话、三种消息交付模式，以及显式授权目录内的安全文件交付。默认只发送最终结果，未配置目录时禁止全部本机附件。",
   "license": "Apache-2.0",
   "execution": "trusted-worker",
   "main": "src/worker.mjs",
@@ -109,6 +109,26 @@
     },
     {
       "kind": "notifications:show"
+    }
+  ],
+  "author": {
+    "name": "cyrin.zhou"
+  },
+  "icon": "assets/icon.png",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "企微助手桥功能预览：企业微信连接 AI 助手、三种消息模式和授权目录文件交付；面板为演示数据"
+  },
+  "screenshots": [
+    {
+      "path": "assets/panel-overview.png",
+      "alt": "当前配置面板离线截图：演示通道状态、消息模式和默认禁止附件提示",
+      "caption": "真实面板渲染 · 全部为演示数据 · 未配置目录时禁止附件"
+    },
+    {
+      "path": "assets/panel-delivery.png",
+      "alt": "当前配置面板离线截图：实时进度最终覆盖模式与显式授权目录编辑",
+      "caption": "真实面板渲染 · 目录仅为输入示例 · 同气泡覆盖有协议期限"
     }
   ]
 }

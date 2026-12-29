@@ -674,6 +674,13 @@
   var pluginRpc = hostApi && hostApi.plugin ? hostApi.plugin : null;
   var workspaceApi = hostApi && hostApi.workspace ? hostApi.workspace : null;
   var isPreview = !pluginRpc || typeof pluginRpc.request !== 'function';
+  if (isPreview) {
+    var previewBanner = document.createElement('div');
+    previewBanner.setAttribute('role', 'note');
+    previewBanner.style.cssText = 'position:sticky;top:8px;z-index:20;padding:10px 16px;margin:0 auto 14px;max-width:1060px;border:1px solid #9ccdc4;border-radius:10px;background:#edf8f4;color:#145d54;font-size:13px';
+    previewBanner.textContent = '离线预览 · 全部为演示数据，不连接企业微信、不保存真实配置';
+    document.body.insertBefore(previewBanner, document.body.firstChild);
+  }
 
   var ui = {
     snap: null,
@@ -934,7 +941,7 @@
       gPill.className = 'badge warn';
     }
 
-    $('footerMeta').textContent = 'v' + (s.version || '0.2.0') + ' · 通知端口 ' + (s.notifyPort || '未启动') + ' · 超时 ' + (cfg.requestTimeoutSec || 900) + 's';
+    $('footerMeta').textContent = 'v' + (s.version || '0.2.1') + ' · 通知端口 ' + (s.notifyPort || '未启动') + ' · 超时 ' + (cfg.requestTimeoutSec || 900) + 's';
 
     var strip = $('focusStrip');
     var quiet = $('quietProjectView');
@@ -2015,13 +2022,13 @@
       return { ok: true };
     }
     if (method === 'wecom-agent-bridge.focus') {
-      return { focus: { kind: 'bot', botName: 'Coordinator', workspaceName: 'coordinator-hub', branch: '' }, knownBotNames: ['Coordinator', 'OpsGuard'] };
+      return { focus: { kind: 'bot', botName: '业务助手（演示）', workspaceName: 'demo-workspace', branch: '' }, knownBotNames: ['业务助手（演示）'] };
     }
     if (method === 'wecom-agent-bridge.snapshot') {
       return {
-        version: '0.2.0',
-        focus: { kind: 'bot', botName: 'Coordinator', workspaceName: 'coordinator-hub', branch: '' },
-        knownBotNames: ['Coordinator', 'OpsGuard'],
+        version: '0.2.1',
+        focus: { kind: 'bot', botName: '业务助手（演示）', workspaceName: 'demo-workspace', branch: '' },
+        knownBotNames: ['业务助手（演示）'],
         onlineCount: 1,
         totalCount: 1,
         notifyPort: 52180,
@@ -2030,23 +2037,23 @@
         channels: [
           Object.assign({
             id: 'ch_preview1',
-            name: 'Coordinator',
-            botName: 'Coordinator',
-            botIdMasked: 'ww98…2a1',
+            name: '业务助手（演示）',
+            botName: '业务助手（演示）',
+            botIdMasked: 'demo…only',
             sessionMode: 'shared',
             sessionCount: 2,
             strictAllowlist: true,
-            allowedUsers: ['alex.demo', 'woBcK01234567890abcdef1234567890'],
-            userAliases: { 'woBcK01234567890abcdef1234567890': '李四' },
-            ownerUserId: 'alex.demo',
-            effectiveOwnerId: 'alex.demo',
+            allowedUsers: ['demo.owner', 'demo.colleague'],
+            userAliases: { 'demo.colleague': '协作成员（演示）' },
+            ownerUserId: 'demo.owner',
+            effectiveOwnerId: 'demo.owner',
             syncDesktopChat: false,
             defaultChatTarget: '',
-            lastChatTarget: 'single:woBcK01234567890abcdef1234567890',
-            recentTargets: ['single:woBcK01234567890abcdef1234567890', 'group:wr_dev_team_01', 'single:alex.demo'],
-            blockedSenders: ['zhangsan'],
+            lastChatTarget: 'single:demo.colleague',
+            recentTargets: ['single:demo.colleague', 'group:demo.team', 'single:demo.owner'],
+            blockedSenders: [],
             state: 'online',
-            stateLabel: '在线',
+            stateLabel: '在线（演示）',
             detail: '',
             pendingTasks: 0,
             runningTasks: 0,
@@ -2054,8 +2061,8 @@
           }, previewSettings)
         ],
         logs: [
-          { time: '20:28:10', level: 'info', text: '[Coordinator] 已连通企业微信网关（BotID ww98…2a1）' },
-          { time: '20:28:15', level: 'info', text: '[Coordinator] 派发 → Bot「Coordinator」（orca_session_id:tab_1 · single:lisi · 外部成员独立会话）' }
+          { time: '20:28:10', level: 'info', text: '[演示] 此页面未连接企业微信网关' },
+          { time: '20:28:15', level: 'info', text: '[演示] 独立会话 · 成员授权 · 安全文件交付' }
         ]
       };
     }

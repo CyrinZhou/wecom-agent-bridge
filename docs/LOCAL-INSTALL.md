@@ -1,6 +1,6 @@
 # 本地导入、迁移与回退
 
-此项目仅在本地准备，尚无远端仓库或市场发行。版本 0.2.0 的身份是 `local.wecom-agent-bridge`。维护者 cyrin.zhou；上游归属见 [NOTICE](../NOTICE)。不要直接修改已安装插件的内容哈希目录，完整性校验会拒绝被修改的代码。
+本次交付仅准备本地源码和导入包，不执行远端推送或市场发布。版本 0.2.1 的身份是 `local.wecom-agent-bridge`。维护者 cyrin.zhou；上游归属见 [NOTICE](../NOTICE)。不要直接修改已安装插件的内容哈希目录，完整性校验会拒绝被修改的代码。
 
 ## 制作和检查
 
@@ -10,7 +10,9 @@ npm test
 node scripts/package-local.mjs
 ```
 
-产物位于 `dist/wecom-agent-bridge-0.2.0-<时间>/`，包含 `current/plugin`、`current.zip`、`rollback/plugin`、`rollback.zip` 和逐文件 SHA-256 清单 `PACKAGE-INFO.json`。ZIP 需先解压；官方导入目标是其中有 `orca-plugin.json` 的目录。`rollback` 是打包时 Git HEAD 快照；新仓库首次打包时与 `current` 相同，它不是旧 `congqiu.wecom-bot`。原项目目录和其既有包另行保留，不修改。
+产物位于 `dist/wecom-agent-bridge-0.2.1-<时间>/`，包含 `current/plugin`、`current.zip`、`rollback/plugin`、`rollback.zip` 和逐文件 SHA-256 清单 `PACKAGE-INFO.json`。ZIP 需先解压；官方导入目标是其中有 `orca-plugin.json` 的目录。`rollback` 是打包时 Git HEAD 快照；新仓库首次打包时与 `current` 相同，它不是旧 `congqiu.wecom-bot`。原项目目录和其既有包另行保留，不修改。
+
+本次 0.2.1 交付使用 `--baseline-package` 指向已校验的 0.2.0 包，因此 `rollback` 明确保留 0.2.0；实际基线以该包 `PACKAGE-INFO.json` 为准。后续普通打包默认使用当时 Git HEAD，需要保留旧版本时继续显式指定已验证基线。
 
 ```powershell
 orca plugin validate 'E:/path/to/current/plugin' --json

@@ -10,6 +10,8 @@ Modifications maintained by cyrin.zhou (2026): explicit default-deny attachment
 folder policy and tests; result/progress delivery modes and tests; local source
 packaging; isolated project identity, runtime namespace and migration guidance;
 Chinese responsive settings UI, draft/save/error feedback and interaction guards.
+Version 0.2.1 adds original geometric icon/cover artwork and offline screenshots
+of this project's current panel using demonstration data only.
 
 Upstream acknowledgements retained:
 https://github.com/FantDing/WeBot

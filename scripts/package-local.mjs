@@ -10,8 +10,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const allowFiles = new Set(['orca-plugin.json', 'package.json', 'jsconfig.json', 'LICENSE', 'NOTICE', 'README.md', 'RESULT-DELIVERY.md', '.github/workflows/ci.yml']);
-const allowDirs = new Set(['src', 'mcp', 'test', 'ui', 'docs', 'scripts']);
-const allowedExtensions = new Set(['.mjs', '.html', '.md', '.json', '.css', '.svg', '.txt']);
+const allowDirs = new Set(['src', 'mcp', 'test', 'ui', 'docs', 'scripts', 'assets']);
+const allowedExtensions = new Set(['.mjs', '.html', '.md', '.json', '.css', '.svg', '.txt', '.png', '.jpg', '.jpeg', '.webp']);
 const forbiddenNames = /^(?:\.env(?:\..*)?|runtime\.json|credentials?(?:\..*)?|secrets?(?:\..*)?|.*\.(?:pem|key|p8|p12|pfx|kdbx))$/i;
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'orca-plugin.json'), 'utf8'));
 const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
