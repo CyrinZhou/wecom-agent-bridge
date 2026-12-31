@@ -1264,6 +1264,18 @@
       });
     });
 
+    container.querySelectorAll('[data-all-users-toggle]').forEach(function (chk) {
+      chk.addEventListener('change', function () {
+        var cid = chk.getAttribute('data-id');
+        callRpc('wecom-agent-bridge.channel.update', { id: cid, allowAllUsers: chk.checked }).then(function (r) {
+          if (r && r.ok) {
+            notifyToast(chk.checked ? '已开启自动放行所有人，并记录首次访问成员' : '已关闭自动放行所有人');
+            refreshAll();
+          }
+        });
+      });
+    });
+
     container.querySelectorAll('[data-sync-desktop-toggle]').forEach(function (chk) {
       chk.addEventListener('change', function () {
         var cid = chk.getAttribute('data-id');
@@ -1503,7 +1515,9 @@
     html += '<div class="allow-toggle" role="button" tabindex="0" aria-expanded="' + isAllowOpen + '" data-ch-act="toggle-allow" data-id="' + esc(c.id) + '" title="' + (isAllowOpen ? '点击收起成员列表' : '点击展开管理访问成员、备注名与 👑 本人标记') + '">';
     html += '<span class="allow-caret">' + (isAllowOpen ? '▾' : '▸') + '</span>';
     html += '<span class="allow-title">允许访问成员</span>';
-    if (!c.strictAllowlist) {
+    if (c.allowAllUsers) {
+      html += '<span class="badge ok">已自动放行并记录 ' + allowUsers.length + ' 人</span>';
+    } else if (!c.strictAllowlist) {
       html += '<span class="badge">所有人可访问' + ownerMark + '</span>';
     } else if (allowUsers.length > 0) {
       html += '<span class="badge ok">' + allowUsers.length + ' 人' + ownerMark + '</span>';
@@ -1512,11 +1526,14 @@
     }
     html += '</div>';
     html += '<label class="switch-inline" title="开启后仅放行列表内的企微成员可对话"><input type="checkbox" data-strict-toggle="1" data-id="' + esc(c.id) + '"' + (c.strictAllowlist ? ' checked' : '') + '> 白名单</label>';
+    html += '<label class="switch-inline" title="开启后所有首次发言成员自动放行，并记录其 userid"><input type="checkbox" data-all-users-toggle="1" data-id="' + esc(c.id) + '"' + (c.allowAllUsers ? ' checked' : '') + '> 自动放行所有人</label>';
     html += '</div>';
 
     if (isAllowOpen) {
       html += '<div class="allow-body">';
-      if (c.strictAllowlist && allowUsers.length === 0 && blocked.length === 0) {
+      if (c.allowAllUsers) {
+        html += '<div class="small muted" style="margin-bottom:6px">所有首次发言成员会自动放行，并将 userid 记录在下方成员列表中。</div>';
+      } else if (c.strictAllowlist && allowUsers.length === 0 && blocked.length === 0) {
         html += '<div class="small muted" style="margin-bottom:6px">用手机企微发任意消息即可在此一键放行，也可手动添加 userid：</div>';
       } else if (!c.strictAllowlist && allowUsers.length === 0) {
         html += '<div class="small muted" style="margin-bottom:6px">当前所有人均可对话；如需标记 Bot 创建者本人，可添加你的 userid 并点亮 👑：</div>';
@@ -2043,6 +2060,7 @@
             sessionMode: 'shared',
             sessionCount: 2,
             strictAllowlist: true,
+            allowAllUsers: false,
             allowedUsers: ['demo.owner', 'demo.colleague'],
             userAliases: { 'demo.colleague': '协作成员（演示）' },
             ownerUserId: 'demo.owner',

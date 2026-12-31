@@ -665,6 +665,25 @@ export class WeComBotService {
     return canUseOwnerPersonalTools(ch?.config, chatTargetOrKind, senderId);
   }
 
+  #recordAutoAllowedSender(ch, permission, senderId) {
+    const uid = String(senderId ?? '').trim();
+    if (ch?.removed || !permission?.autoAllowed || !uid) return false;
+    const current = Array.isArray(ch.config.allowedUsers) ? ch.config.allowedUsers : [];
+    if (current.includes(uid)) return false;
+
+    ch.config.allowedUsers = [...current, uid];
+    ch.config.updatedAt = new Date(this.now()).toISOString();
+    ch.blockedSenders = ch.blockedSenders.filter((value) => value !== uid);
+    this.#schedulePersistStorage(
+      STORE_KEYS.CHANNELS,
+      () => clonePlain([...this.channels.values()].map((channel) => channel.config)),
+      `[${ch.config.name}] 自动记录放行成员`,
+    );
+    this.#emitStatusChange();
+    this.logger.info(`[${ch.config.name}] 已自动放行并记录企微用户 ${maskToken(uid)}`);
+    return true;
+  }
+
   #isCustomPrivateGateway() {
     const gw = String(this.settings.gatewayUrl || '').trim();
     if (!gw) return false;
@@ -1090,6 +1109,8 @@ export class WeComBotService {
       return;
     }
 
+    this.#recordAutoAllowedSender(ch, perm, senderId);
+
     this.#recordLastTarget(ch, chatTarget).catch(() => {});
 
     await ch.coalescer.flushTarget(chatTarget);
@@ -1173,6 +1194,8 @@ export class WeComBotService {
       await ch.gateway?.replyOnce(callbackReqId, perm.reply);
       return;
     }
+
+    this.#recordAutoAllowedSender(ch, perm, senderId);
 
     this.#recordLastTarget(ch, chatTarget).catch(() => {});
 

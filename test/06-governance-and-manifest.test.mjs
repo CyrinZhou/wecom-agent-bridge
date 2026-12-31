@@ -16,7 +16,7 @@ const { runtimeDescriptorPath } = await import('../src/notify-server.mjs');
 const { encryptWeComMedia } = await import('../src/wecom-media.mjs');
 const {
   InboundCoalescer, STATELESS_SLOT, STORE_KEYS, WeComBotService,
-  canUseOwnerPersonalTools, computeFollowUpPollDelayMs,
+  canUseOwnerPersonalTools, computeFollowUpPollDelayMs, evaluateSenderPermission, normalizeChannelConfig,
   deactivate, pruneSessionSlotsMap, resolveEffectiveOwnerId,
   default: activate,
 } = await import('../src/worker.mjs');
@@ -120,6 +120,31 @@ describe('Manifest v2 规范、工程化配置、并发竞态与资源治理回�
     for (const rpcName of rpcCallsInHtml) {
       assert.ok(validRpcs.has(rpcName), `面板调用的 RPC ${rpcName} 必须在 Worker 中有对应处理器`);
     }
+  });
+
+  it('allowAllUsers defaults off and permits first-time senders when enabled', () => {
+    const base = {
+      botId: 'bot-1',
+      botName: 'Demo Bot',
+      name: 'Demo Bot',
+      strictAllowlist: true,
+      allowedUsers: [],
+    };
+    const legacy = normalizeChannelConfig(base, { isNew: false });
+    assert.equal(legacy.ok, true);
+    assert.equal(legacy.config.allowAllUsers, false);
+    assert.equal(evaluateSenderPermission(legacy.config, 'new-user').allowed, false);
+
+    const opened = normalizeChannelConfig({ ...base, allowAllUsers: true }, { isNew: false });
+    assert.equal(opened.ok, true);
+    assert.equal(opened.config.allowAllUsers, true);
+    const autoPermission = evaluateSenderPermission(opened.config, 'new-user');
+    assert.equal(autoPermission.allowed, true);
+    assert.equal(autoPermission.autoAllowed, true);
+
+    const panelText = fs.readFileSync(path.join(PLUGIN_ROOT, 'ui', 'panel.html'), 'utf8');
+    assert.ok(panelText.includes('data-all-users-toggle'));
+    assert.ok(panelText.includes('allowAllUsers'));
   });
 
   it('显式 👑 Owner 权限边界、会话 LRU 淘汰、续推指数退避与 [P1-6.3] QuoteRegistry 短词防串标签', () => {

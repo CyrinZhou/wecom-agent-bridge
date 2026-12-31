@@ -2,7 +2,6 @@
   "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
   "manifestVersion": 2,
   "id": "wecom-agent-bridge",
-  "publisher": "local",
   "name": "企微助手桥",
   "version": "0.2.1",
   "description": "连接企业微信与 Orca AI 助手，支持独立会话、三种消息交付模式，以及显式授权目录内的安全文件交付。默认只发送最终结果，未配置目录时禁止全部本机附件。",

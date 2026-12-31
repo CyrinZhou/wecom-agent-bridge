@@ -128,6 +128,14 @@ export function evaluateSenderPermission(config, senderId) {
   const strict = config?.strictAllowlist !== false;
   const botName = String(config?.botName ?? '').trim();
 
+  // Optional discovery mode: every sender is accepted, while the worker records
+  // each concrete userid in the regular allowedUsers list.  Keep this separate
+  // from strictAllowlist so existing open-mode configurations retain their
+  // current behaviour and do not start growing the member list unexpectedly.
+  if (config?.allowAllUsers === true || config?.autoAllowAllUsers === true) {
+    return { allowed: true, autoAllowed: Boolean(uid) };
+  }
+
   if (allow.length === 0) {
     if (!strict) return { allowed: true };
     return {
@@ -413,6 +421,14 @@ export function normalizeChannelConfig(input, { isNew = false, existing = null }
     ? src.strictAllowlist
     : (typeof existing?.strictAllowlist === 'boolean' ? existing.strictAllowlist : true);
 
+  const allowAllUsers = typeof src.allowAllUsers === 'boolean'
+    ? src.allowAllUsers
+    : (typeof src.autoAllowAllUsers === 'boolean'
+      ? src.autoAllowAllUsers
+      : (typeof existing?.allowAllUsers === 'boolean'
+        ? existing.allowAllUsers
+        : (typeof existing?.autoAllowAllUsers === 'boolean' ? existing.autoAllowAllUsers : false)));
+
   const allowedUsers = src.allowedUsers !== undefined
     ? parseUserList(src.allowedUsers)
     : parseUserList(existing?.allowedUsers ?? []);
@@ -483,6 +499,8 @@ export function normalizeChannelConfig(input, { isNew = false, existing = null }
     botId,
     sessionMode,
     strictAllowlist,
+    allowAllUsers,
+    autoAllowAllUsers: allowAllUsers,
     allowedUsers,
     ownerUserId,
     userAliases,
@@ -665,7 +683,9 @@ export function buildChannelSnapshotView(ch) {
     .filter(([slot, s]) => slot !== STATELESS_SLOT && Boolean(s?.sessionId))
     .length;
   const allowSet = new Set(ch.config.allowedUsers);
-  const pendingBlocked = ch.blockedSenders.filter((u) => !allowSet.has(u));
+  const pendingBlocked = ch.config.allowAllUsers === true
+    ? []
+    : ch.blockedSenders.filter((u) => !allowSet.has(u));
   const effectiveOwner = resolveEffectiveOwnerId(ch.config);
 
   return {
@@ -676,6 +696,8 @@ export function buildChannelSnapshotView(ch) {
     sessionMode: ch.config.sessionMode,
     sessionCount: persistentSessions,
     strictAllowlist: ch.config.strictAllowlist !== false,
+    allowAllUsers: ch.config.allowAllUsers === true,
+    autoAllowAllUsers: ch.config.allowAllUsers === true,
     allowedUsers: [...ch.config.allowedUsers],
     outboundAllowedRoots: [...(ch.config.outboundAllowedRoots || [])],
     outboundRootsError: ch.config.outboundRootsError || '',

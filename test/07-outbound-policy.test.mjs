@@ -118,6 +118,35 @@ test('20 MiB boundary is inclusive and oversized/empty files are rejected', asyn
   assert.equal((await prepareOutboundLocalMedia(empty, { allowedRoots: [exportDir] })).ok, false);
 });
 
+test('allowAllUsers records a first-time inbound sender in the channel snapshot and storage', async () => {
+  FakeWebSocket.instances = [];
+  const host = createFakeOrcaHost();
+  const svc = new WeComBotService({ orca: host, WebSocketImpl: FakeWebSocket, followUpIntervalMs: 0 });
+  const created = await svc.createChannel({
+    botName: 'AutoAllow Bot', botId: 'auto-allow-bot', secret: 'fixture-secret', allowAllUsers: true,
+  });
+  assert.equal(created.ok, true);
+  const ch = svc.channels.get(created.id);
+  try {
+    await svc.onGatewayInbound(ch, 'callback', {
+      msgid: 'auto-allow-msg-1',
+      chattype: 'single',
+      from: { userid: 'first-time-user', name: 'First Time User' },
+      msgtype: 'text',
+      text: { content: '/help' },
+    }, { req_id: 'auto-allow-req-1' });
+    await flushAsync(650);
+    const snapshot = await svc.dispatchPanelRpc('wecom-agent-bridge.snapshot', {});
+    const view = snapshot.channels.find((item) => item.id === created.id);
+    assert.deepEqual(view.allowedUsers, ['first-time-user']);
+    assert.deepEqual(view.blockedSenders, []);
+    const stored = host._state.storageMap.get(STORE_KEYS.CHANNELS);
+    assert.ok(stored?.[0]?.allowedUsers?.includes('first-time-user'));
+  } finally {
+    await svc.stop();
+  }
+});
+
 test('panel saves/reads persist roots, bad saves revoke old grants, and owner/MCP/multi-file all fail closed', async () => {
   const host = createFakeOrcaHost();
   const svc = new WeComBotService({ orca: host, WebSocketImpl: FakeWebSocket, followUpIntervalMs: 0 });
