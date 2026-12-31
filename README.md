@@ -1,10 +1,10 @@
 # 企微助手桥 · WeCom Agent Bridge
 
-将 Orca 智能体接入企业微信智能机器人，在单聊和群聊中完成问答、任务协作与受控文件交付。当前版本 **0.2.1**，项目标识 `wecom-agent-bridge`，由 **cyrin.zhou** 维护。
+将 Orca 智能体接入企业微信智能机器人，在单聊和群聊中完成问答、任务协作与受控文件交付。当前版本 **0.2.2**，项目标识 `wecom-agent-bridge`，由 **cyrin.zhou** 维护。
 
 ![企微助手桥：连接企业微信与 AI 助手，支持三种消息模式与安全文件交付；面板均为演示数据](assets/cover.png)
 
-本项目基于 [congqiu/orca-wecom-bot](https://github.com/congqiu/orca-wecom-bot) 演进，保留 Apache-2.0 许可证及上游归属，详见 [NOTICE](NOTICE) 和 [LICENSE](LICENSE)。本次交付为本地提交和本地导入包，不包含远端推送或插件市场发布。
+本项目基于保留 Apache-2.0 许可证及上游归属，详见 [NOTICE](NOTICE) 和 [LICENSE](LICENSE)。
 
 ## 功能
 

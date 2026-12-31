@@ -9,7 +9,7 @@ import {
 } from './sanitize.mjs';
 import { GATEWAY_STATE, gatewayStateLabel } from './wecom-ws.mjs';
 
-export const PLUGIN_VERSION = '0.2.1';
+export const PLUGIN_VERSION = '0.2.2';
 
 export const SESSION_MODES = Object.freeze({
   SHARED: 'shared',

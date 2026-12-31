@@ -941,7 +941,7 @@
       gPill.className = 'badge warn';
     }
 
-    $('footerMeta').textContent = 'v' + (s.version || '0.2.1') + ' · 通知端口 ' + (s.notifyPort || '未启动') + ' · 超时 ' + (cfg.requestTimeoutSec || 900) + 's';
+    $('footerMeta').textContent = 'v' + (s.version || '0.2.2') + ' · 通知端口 ' + (s.notifyPort || '未启动') + ' · 超时 ' + (cfg.requestTimeoutSec || 900) + 's';
 
     var strip = $('focusStrip');
     var quiet = $('quietProjectView');
@@ -2043,7 +2043,7 @@
     }
     if (method === 'wecom-agent-bridge.snapshot') {
       return {
-        version: '0.2.1',
+        version: '0.2.2',
         focus: { kind: 'bot', botName: '业务助手（演示）', workspaceName: 'demo-workspace', branch: '' },
         knownBotNames: ['业务助手（演示）'],
         onlineCount: 1,

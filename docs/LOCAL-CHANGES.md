@@ -1,5 +1,10 @@
 # 本地维护版变更
 
+## 0.2.2
+
+- Add optional allow-all mode: first-time senders pass the permission check and their userid is recorded in the channel member list.
+- The panel, snapshot, persistence, and inbound card callbacks support the mode; the existing allowlist behavior remains unchanged when it is off.
+
 ## 0.2.1
 
 - 使用官方 manifest 图标、封面、截图、简介和作者字段，新增原创桥形图标与实际面板的离线演示截图。
